@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Infografía interactiva sobre estrategias de aprendizaje digital inclusivo para estudiantes con dislexia">
+    <title>Infografía Interactiva — Aprendizaje Digital Inclusivo</title>
+    <style>
+        /* ================================================================
+           RESET Y CONFIGURACIÓN BASE
+           ================================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #134b6e 0%, #0B3C5D 70%);
+            color: #0B3C5D;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ================================================================
+           CONTENEDOR PRINCIPAL
+           ================================================================ */
+        .infographic {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* ================================================================
+           ENCABEZADO
+           ================================================================ */
+        .infographic-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem 0.5rem;
+        }
+
+        .header-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #328CC1;
+            background: rgba(50, 140, 193, 0.12);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .infographic-header h1 {
+            color: #D9F0FF;
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+
+        .infographic-header .subtitle {
+            color: rgba(217, 240, 255, 0.65);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* ================================================================
+           LISTA INTERACTIVA — RESET
+           ================================================================ */
+        .interactive-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* ================================================================
+           CADA ÍTEM DE LA LISTA
+           ================================================================ */
+        .interactive-list li {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 1.25rem;
+            background-color: #D9F0FF;
+            border-radius: 14px;
+            padding: 1.25rem;
+            min-height: 48px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+            transition: all 0.4s ease-in-out;
+            cursor: default;
+        }
+
+        /* ── HOVER: elevación y sombra coloreada ── */
+        .interactive-list li:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(50, 140, 193, 0.3);
+        }
+
+        /* Accesibilidad: foco por teclado también activa efectos */
+        .interactive-list li:focus {
+            outline: none;
+        }
+        .interactive-list li:focus-visible {
+            outline: 2px solid #328CC1;
+            outline-offset: 3px;
+            border-radius: 14px;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(50, 140, 193, 0.3);
+        }
+
+        /* ================================================================
+           EFECTO #18 — SEMICÍRCULO ANIMADO DEL ÍCONO
+           ================================================================
+           CÓMO FUNCIONA:
+           1. .icon-wrapper tiene border-radius:50% y overflow:hidden
+           2. ::before = semicírculo SUPERIOR (siempre visible, color #328CC1)
+           3. ::after  = semicírculo INFERIOR, inicia oculto con translateY(100%)
+           4. Al hover/focus, ::after desliza a translateY(0) completando el círculo
+
+           ⚙️ AJUSTAR VELOCIDAD: cambia el valor "0.4s" en la transición de
+              .icon-wrapper::after (más bajo = más rápido, más alto = más lento)
+
+           ⚙️ ALTERNATIVA CON ROTACIÓN: en ::after reemplaza
+              transform: translateY(100%) por transform: rotate(-180deg)
+              y agrégale transform-origin: center top
+              Luego en el hover cambia a transform: rotate(0deg)
+
+           ⚙️ CAMBIAR COLOR: modifica "background" en ::before y ::after
+              Ejemplo: background: #e74c3c para rojo
+           ================================================================ */
+        .icon-wrapper {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(50, 140, 193, 0.08);
+        }
+
+        /* Semicírculo superior — SIEMPRE VISIBLE */
+        .icon-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #328CC1;
+            z-index: 0;
+        }
+
+        /* Semicírculo inferior — OCULTO INICIALMENTE, APARECE AL HOVER */
+        .icon-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #328CC1;
+            z-index: 0;
+            transform: translateY(100%);
+
+            /* ⚙️ AJUSTAR VELOCIDAD DEL SEMICÍRCULO AQUÍ */
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* Hover: semicírculo inferior se desliza a su lugar */
+        .interactive-list li:hover .icon-wrapper::after {
+            transform: translateY(0);
+        }
+
+        /* Focus (teclado): mismo efecto que hover */
+        .interactive-list li:focus-within .icon-wrapper::after {
+            transform: translateY(0);
+        }
+
+        /* Número del ítem */
+        .item-number {
+            position: absolute;
+            top: 3px;
+            right: 5px;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: #D9F0FF;
+            z-index: 2;
+            line-height: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Emoji del ítem */
+        .item-icon {
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        /* Micro-animación del emoji al hover */
+        .interactive-list li:hover .item-icon {
+            transform: scale(1.15);
+        }
+        .interactive-list li:focus-within .item-icon {
+            transform: scale(1.15);
+        }
+
+        /* ================================================================
+           BLOQUE DE TEXTO
+           ================================================================ */
+        .text-block {
+            flex: 1;
+            padding-top: 0.15rem;
+        }
+
+        .text-block h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0B3C5D;
+            line-height: 1.4;
+            margin-bottom: 0.65rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .text-block p {
+            font-size: 0.88rem;
+            color: #1a5276;
+            line-height: 1.65;
+        }
+
+        /* ================================================================
+           EFECTO #24 — LÍNEA ONDULADA ANIMADA DEBAJO DEL TÍTULO
+           ================================================================
+           CÓMO FUNCIONA:
+           1. ::after del <h3> tiene un SVG en base64 como background-image
+           2. Inicia con width:0 (invisible)
+           3. Al hover: width se expande al 100% y la animación wave-move
+              desplaza background-position 100px (= 1 ciclo de onda),
+              creando un bucle infinito sin saltos
+
+           ⚙️ CAMBIAR EL SVG: reemplaza la cadena base64 en "background-image"
+              de .text-block h3::after. Puedes generar el tuyo creando un SVG
+              y codificándolo en base64 (buscar "SVG to base64" online)
+
+           ⚙️ AJUSTAR VELOCIDAD DE LA ONDA: cambia el valor "1s" en
+              "animation: wave-move 1s linear infinite" dentro de la regla
+              li:hover .text-block h3::after (más bajo = más rápido)
+
+           ⚙️ CAMBIAR COLOR DE LA ONDA: en el SVG original cambia
+              stroke="#328CC1" por stroke="#tuColor", luego codifica en base64
+           ================================================================ */
+        .text-block h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0;
+            height: 12px;
+
+            /*
+               ⚙️ SVG EN BASE64 — LÍNEA ONDULADA — REEMPLAZAR AQUÍ
+               Onda sinusoidal: color #328CC1, 4 ciclos en 400px,
+               grosor 2px. La animación mueve el fondo 100px = 1 ciclo.
+            */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCA0MDAgMTIiPjxwYXRoIGQ9Ik0wIDZRMjUgMSA1MCA2VDEwMCA2VDE1MCA2VDIwMCA2VDI1MCA2VDMwMCA2VDM1MCA2VDQwMCA2IiBzdHJva2U9IiMzMjhDQzEiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==");
+            background-repeat: repeat-x;
+            background-size: 400px 12px;
+            background-position: 0 0;
+
+            /* Transición solo para la expansión del ancho */
+            transition: width 0.4s ease-in-out;
+        }
+
+        /* Hover: la onda se expande y se mueve */
+        .interactive-list li:hover .text-block h3::after {
+            width: 100%;
+
+            /* ⚙️ AJUSTAR VELOCIDAD DE LA ONDA AQUÍ */
+            animation: wave-move 1s linear infinite;
+        }
+
+        /* Focus (teclado): mismo efecto que hover */
+        .interactive-list li:focus-within .text-block h3::after {
+            width: 100%;
+            animation: wave-move 1s linear infinite;
+        }
+
+        /* Animación: desplaza el fondo 100px (= 1 ciclo completo) */
+        @keyframes wave-move {
+            0%   { background-position: 0 0; }
+            100% { background-position: 100px 0; }
+        }
+
+        /* ================================================================
+           PIE DE PÁGINA (FOOTER)
+           ================================================================ */
+        .infographic-footer {
+            margin-top: 3rem;
+            padding: 1.5rem 1.25rem;
+            background-color: rgba(50, 140, 193, 0.08);
+            border-radius: 12px;
+            border-left: 4px solid #328CC1;
+        }
+
+        .footer-source {
+            font-size: 0.78rem;
+            color: rgba(217, 240, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-source a {
+            color: #328CC1;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            word-break: break-all;
+            transition: color 0.3s ease;
+        }
+
+        .footer-source a:hover {
+            color: #D9F0FF;
+        }
+
+        .footer-author {
+            font-size: 0.85rem;
+            color: #D9F0FF;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* ================================================================
+           RESPONSIVO — MOBILE FIRST
+           ================================================================ */
+
+        /* Pantallas muy pequeñas: apilar icono y texto */
+        @media (max-width: 359px) {
+            .interactive-list li {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .icon-wrapper {
+                width: 56px;
+                height: 56px;
+                min-width: 56px;
+            }
+            .item-icon {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Tablets */
+        @media (min-width: 600px) {
+            .infographic { padding: 3rem 2rem; }
+            .infographic-header { margin-bottom: 3rem; padding: 2.5rem 1rem; }
+            .infographic-header h1 { font-size: 2.2rem; }
+            .infographic-header .subtitle { font-size: 1.1rem; }
+            .interactive-list { gap: 1.5rem; }
+            .interactive-list li { padding: 1.5rem; gap: 1.5rem; }
+            .icon-wrapper { width: 72px; height: 72px; min-width: 72px; }
+            .item-icon { font-size: 1.75rem; }
+            .item-number { font-size: 0.65rem; }
+            .text-block h3 { font-size: 1.2rem; }
+            .text-block p { font-size: 0.93rem; }
+        }
+
+        /* Escritorio */
+        @media (min-width: 900px) {
+            .infographic { padding: 4rem 2rem; }
+            .infographic-header { margin-bottom: 3.5rem; padding: 3rem 2rem; }
+            .infographic-header h1 { font-size: 2.5rem; }
+            .infographic-header .subtitle { font-size: 1.15rem; }
+            .interactive-list { gap: 1.75rem; }
+            .interactive-list li { padding: 1.75rem 2rem; gap: 2rem; }
+            .icon-wrapper { width: 80px; height: 80px; min-width: 80px; }
+            .item-icon { font-size: 2rem; }
+            .item-number { font-size: 0.7rem; top: 4px; right: 6px; }
+            .text-block { padding-top: 0.35rem; }
+            .text-block h3 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+            .text-block p { font-size: 1rem; }
+            .infographic-footer { padding: 2rem; margin-top: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="infographic">
+
+        <!-- ========== ENCABEZADO ========== -->
+        <header class="infographic-header">
+            <p class="header-label">Infografía Interactiva</p>
+            <h1>5 Estrategias Clave para el Aprendizaje Digital Inclusivo</h1>
+            <p class="subtitle">Apoyos tecnológicos sostenibles para estudiantes con dislexia</p>
+        </header>
+
+        <!-- ========== LISTA INTERACTIVA ========== -->
+        <ol class="interactive-list" aria-label="Lista de 5 estrategias para aprendizaje inclusivo">
+
+            <!-- Ítem 1 -->
+            <li tabindex="0">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <span class="item-number">01</span>
+                    <span class="item-icon">⚙️</span>
+                </div>
+                <div class="text-block">
+                    <h3>Personalización del contenido</h3>
+                    <p>Los expertos consideran fundamental que los estudiantes puedan ajustar tamaño de texto, tipografía y colores para facilitar la lectura y comprensión.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 2 -->
+            <li tabindex="0">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <span class="item-number">02</span>
+                    <span class="item-icon">🧩</span>
+                </div>
+                <div class="text-block">
+                    <h3>Segmentación y simplificación</h3>
+                    <p>Dividir la información en partes pequeñas y presentarla paso a paso facilita la comprensión y evita la sobrecarga mental.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 3 -->
+            <li tabindex="0">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <span class="item-number">03</span>
+                    <span class="item-icon">🎧</span>
+                </div>
+                <div class="text-block">
+                    <h3>Herramientas de accesibilidad</h3>
+                    <p>Funciones como lectura en voz alta (text-to-speech) ayudan a los estudiantes con dislexia a procesar mejor la información y reducir la carga cognitiva.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 4 -->
+            <li tabindex="0">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <span class="item-number">04</span>
+                    <span class="item-icon">🖱️</span>
+                </div>
+                <div class="text-block">
+                    <h3>Interactividad y participación</h3>
+                    <p>El uso de imágenes, audio e interactividad mejora la motivación y permite adaptarse a distintos estilos de aprendizaje multimodal.</p>
+                </div>
+            </li>
+
+            <!-- Ítem 5 -->
+            <li tabindex="0">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <span class="item-number">05</span>
+                    <span class="item-icon">♿</span>
+                </div>
+                <div class="text-block">
+                    <h3>Diseño inclusivo y accesible</h3>
+                    <p>Aplicar principios de accesibilidad web (WCAG) garantiza que los contenidos sean comprensibles, utilizables y accesibles para todos los estudiantes.</p>
+                </div>
+            </li>
+
+        </ol>
+
+        <!-- ========== PIE DE PÁGINA ========== -->
+        <footer class="infographic-footer">
+            <p class="footer-source">
+                Fuente: <em>Sustainable Technology-Enhanced Learning for Learners with Dyslexia</em> — DOI:
+                <a href="https://www.mdpi.com/2071-1050/17/10/4513" target="_blank" rel="noopener noreferrer">
+                    https://www.mdpi.com/2071-1050/17/10/4513
+                </a>
+            </p>
+            <p class="footer-author">Diseñado por: Ariana Fernanda Landa Quispe</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
